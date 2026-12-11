@@ -1,0 +1,30 @@
+/* Único CSS global do app. Estilos de componentes ficam em classes Tailwind no próprio componente. */
+@import 'tailwindcss';
+@import '../design-system/theme.css';
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-navy-900);
+    color: var(--color-fg);
+    font-family: var(--font-brand);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
