@@ -1,21 +1,21 @@
-import Audience from '../components/Audience'
-import Benefits from '../components/Benefits'
-import Footer from '../components/Footer'
-import Hero from '../components/Hero'
-import Mentor from '../components/Mentor'
-import Pillars from '../components/Pillars'
-import Testimonials from '../components/Testimonials'
+import SiteFooter from '../components/SiteFooter'
+import Audience from '../components/home/Audience'
+import Benefits from '../components/home/Benefits'
+import Hero from '../components/home/Hero'
+import Mentor from '../components/home/Mentor'
+import Pillars from '../components/home/Pillars'
+import Testimonials from '../components/home/Testimonials'
 
 export default function Home() {
   return (
-    <main>
+    <main className="overflow-clip">
       <Hero />
       <Audience />
       <Pillars />
       <Benefits />
       <Mentor />
       <Testimonials />
-      <Footer />
+      <SiteFooter />
     </main>
   )
 }

@@ -101,12 +101,3 @@ export const testimonials: Testimonial[] = [
   },
 ]
 
-export const footer = {
-  copyright: { strong: '© Copyright 2026.', rest: ' Todos os direitos reservados.' },
-  credit: {
-    label: 'Desenvolvido por:',
-    name: 'Matheus Freitas',
-    url: 'https://matheusfreitas.dev.br/',
-    urlLabel: 'matheusfreitas.dev.br',
-  },
-}

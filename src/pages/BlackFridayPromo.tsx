@@ -1,10 +1,26 @@
 import { useEffect, useState } from 'react'
-import Footer from '../components/Footer'
-import Img from '../components/Img'
-import Reveal from '../components/Reveal'
-import Rich from '../components/Rich'
-import FeatureIcon from '../components/promo/FeatureIcon'
-import { CTA_URL } from '../data/content'
+import Plans from '../components/promo/Plans'
+import { CouponBox, FixedBar, StripeTape, VideoThumb } from '../components/promo/Pieces'
+import SiteFooter from '../components/SiteFooter'
+import {
+  Badge,
+  Button,
+  Card,
+  Countdown,
+  Eyebrow,
+  Heading,
+  IconCircle,
+  Img,
+  LineIcon,
+  Logo,
+  Reveal,
+  Rich,
+  Section,
+  Stack,
+  Stat,
+  Text,
+  WhatsappIcon,
+} from '../design-system'
 import { PROMO, promoText as t } from '../data/blackFriday'
 import { images, proofPrints, proofVideos } from '../data/images'
 import { useCountdown } from '../hooks/useCountdown'
@@ -17,110 +33,6 @@ const vars = {
   lotEnds: PROMO.lotEndsLabel,
 }
 const target = isCoupon ? PROMO.couponEnds : PROMO.lotEnds
-
-function PlayButton() {
-  return (
-    <span className="pm-play" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M8 5v14l11-7z" fill="currentColor" />
-      </svg>
-    </span>
-  )
-}
-
-function CouponBox() {
-  const [copied, setCopied] = useState(false)
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(PROMO.coupon)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      /* navegador sem permissão de clipboard: o cupom continua visível */
-    }
-  }
-
-  return (
-    <div className="pm-coupon">
-      <div>
-        <span>CUPOM DE HOJE</span>
-        <strong>{PROMO.coupon}</strong>
-      </div>
-      <button type="button" onClick={copy}>
-        {copied ? 'Copiado!' : 'Copiar'}
-      </button>
-    </div>
-  )
-}
-
-function Plans() {
-  const [tab, setTab] = useState(t.plans.tabs[0].id)
-  const current = t.plans.tabs.find((x) => x.id === tab)
-
-  return (
-    <div className="pm-plans">
-      <h2 className="pm-h2">{t.plans.title}</h2>
-      <p className="pm-choose">{t.plans.choose}</p>
-
-      <div className="pm-tabs" role="tablist">
-        {t.plans.tabs.map((x) => (
-          <button
-            key={x.id}
-            type="button"
-            role="tab"
-            aria-selected={x.id === tab}
-            className={x.id === tab ? 'is-on' : ''}
-            onClick={() => setTab(x.id)}
-          >
-            <b>{x.label}</b>
-            <small>{x.hint}</small>
-          </button>
-        ))}
-      </div>
-      <p className="pm-tabsub">{current?.sub}</p>
-
-      <div className="pm-cards">
-        {t.plans.items[tab].map((p) => (
-          <div key={p.name} className={`pm-card ${p.featured ? 'is-featured' : ''}`}>
-            {p.featured && <span className="pm-card__seal">{t.plans.badge}</span>}
-            <div className="pm-card__head">
-              <h3>{p.name}</h3>
-              <span className="pm-card__off">{p.off}</span>
-            </div>
-            <div className="pm-card__access">{p.access}</div>
-            <div className="pm-card__x">
-              de <s>{p.list}</s>
-            </div>
-            <div className="pm-card__x">por 12x de</div>
-            <div className="pm-card__price">
-              <small>R$</small>
-              {p.installment}
-            </div>
-            <div>
-              <span className="pm-card__day">{p.perDay}</span>
-            </div>
-            <ul>
-              <li>
-                <span>À vista</span>
-                <span>{p.cash}</span>
-              </li>
-              <li>
-                <span>No PIX</span>
-                <b>{p.pix}</b>
-              </li>
-            </ul>
-            <a className="btn pm-card__buy" href={p.checkoutUrl || CTA_URL} target="_blank" rel="noopener noreferrer">
-              {t.plans.buy}
-            </a>
-          </div>
-        ))}
-      </div>
-
-      <Rich as="p" className="pm-foot" html={t.plans.footnote[phase]} vars={vars} />
-    </div>
-  )
-}
 
 export default function BlackFridayPromo() {
   const { d, h, m, s, totalHours } = useCountdown(target)
@@ -139,252 +51,261 @@ export default function BlackFridayPromo() {
     : null
 
   return (
-    <div className="pm">
-      <div className="pm-tape" aria-hidden="true" />
+    <main className="overflow-clip pb-[72px]">
+      <StripeTape />
 
       {/* ───── Barra ───── */}
-      <div className="pm-bar">
-        <span>{t.barBrand}</span> · Lote especial até {PROMO.lotEndsLabel}
-        <small>{isCoupon ? `Condição de hoje · Cupom ${PROMO.coupon}` : 'Lote especial, sem cupom'}</small>
+      <div className="bg-navy-950 px-4 py-2.5 text-center text-sm leading-snug text-fg-muted lg:text-base">
+        <span className="font-semibold text-gold-500">{t.barBrand}</span> · Lote especial até {PROMO.lotEndsLabel}
+        <small className="mt-0.5 block text-caption text-fg-subtle">
+          {isCoupon ? `Condição de hoje · Cupom ${PROMO.coupon}` : 'Lote especial, sem cupom'}
+        </small>
       </div>
 
       {/* ───── Hero + card de oferta ───── */}
-      <section className="pm-hero">
-        <div className="pm-w pm-hero__grid">
-          <div>
-            <div className="pm-logo">
-              <Img image={images.logo} />
-            </div>
-            <div className="pm-chip">{t.chip}</div>
-            <h1 className="pm-h1">
-              {t.heroTitle.before}
-              <em>{t.heroTitle.accent}</em>
-            </h1>
-            <p className="pm-lead">
-              Mentoria Elite Fiscal com <b>até {PROMO.discountMax} de desconto</b> e <b>mais {PROMO.pixDiscount} no PIX</b>. Um plano
-              de estudos individual, encontros quinzenais com o Wyllo e acompanhamento até a aprovação.
-            </p>
+      <Section tone="ground" spacing="sm" containerClassName="grid items-center gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <Stack className="items-start">
+          <Logo className="h-14 lg:h-20" />
+          <Badge variant="outline">{t.chip}</Badge>
+          <Heading size="hero" caps={false}>
+            {t.heroTitle.before}
+            <span className="text-gradient-gold">{t.heroTitle.accent}</span>
+          </Heading>
+          <Text variant="lead" emphasis="accent">
+            Mentoria Elite Fiscal com <b>até {PROMO.discountMax} de desconto</b> e <b>mais {PROMO.pixDiscount} no PIX</b>. Um
+            plano de estudos individual, encontros quinzenais com o Wyllo e acompanhamento até a aprovação.
+          </Text>
+        </Stack>
+
+        <Card padding="none" className="px-6 py-7 text-center">
+          <Eyebrow>{t.offerLabel}</Eyebrow>
+          <Text variant="small" align="center" className="mt-2">
+            {t.from}
+          </Text>
+          <div className="text-[44px] font-semibold leading-[1.1] sm:text-[52px]">
+            <small className="mr-1.5 text-lg font-light">{t.offerInstallment}</small>
+            {t.offerValue[phase]}
+          </div>
+          <Text variant="small" align="center" className="mb-4 mt-1">
+            {t.offerPerDay[phase]}
+          </Text>
+
+          {isCoupon && <CouponBox />}
+
+          <div className="mb-[18px]">
+            <Text variant="small" align="center" className="mb-2">
+              {isCoupon ? 'O cupom acaba em' : 'O lote especial acaba em'}
+            </Text>
+            <Countdown
+              units={[
+                { value: totalHours, label: 'Horas' },
+                { value: m, label: 'Min' },
+                { value: s, label: 'Seg' },
+              ]}
+            />
           </div>
 
-          <div className="pm-offer">
-            <div className="pm-offer__label">{t.offerLabel}</div>
-            <div className="pm-offer__from">{t.from}</div>
-            <div className="pm-offer__val">
-              <small>{t.offerInstallment}</small>
-              {t.offerValue[phase]}
-            </div>
-            <div className="pm-offer__day">{t.offerPerDay[phase]}</div>
+          <Button href="#planos" block>
+            {t.seePlans} <span aria-hidden="true">↓</span>
+          </Button>
+        </Card>
+      </Section>
 
-            {isCoupon && <CouponBox />}
-
-            <div className="pm-time">
-              <span>{isCoupon ? 'O cupom acaba em' : 'O lote especial acaba em'}</span>
-              <div className="pm-cd">
-                <i>
-                  <b>{totalHours}</b>
-                  <small>HORAS</small>
-                </i>
-                <i>
-                  <b>{m}</b>
-                  <small>MIN</small>
-                </i>
-                <i>
-                  <b>{s}</b>
-                  <small>SEG</small>
-                </i>
-              </div>
-            </div>
-
-            <a className="btn pm-offer__cta" href="#planos">
-              {t.seePlans} <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <div className="pm-tape" aria-hidden="true" />
+      <StripeTape />
 
       {/* ───── Aviso ───── */}
-      <div className="pm-notice">
-        <div className="pm-w">
-          <span className="pm-notice__tag">{t.notice.tag[phase]}</span>
-          <Rich as="p" html={t.notice[phase]} vars={vars} />
+      <div className="bg-gradient-gold py-3.5 text-navy-900">
+        <div className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-3.5 gap-y-2.5 px-gutter">
+          <Badge variant="dark">{t.notice.tag[phase]}</Badge>
+          <Rich as="p" className="m-0 text-center leading-snug [&_b]:font-semibold" html={t.notice[phase]} vars={vars} />
         </div>
       </div>
-      <div className="pm-tape" aria-hidden="true" />
+      <StripeTape />
 
       {/* ───── Premiação (somente no dia do cupom) ───── */}
       {isCoupon && (
-        <section className="pm-sec pm-sec--dark">
-          <div className="pm-w">
-            <h2 className="pm-h2 pm-center">{t.prizes.title}</h2>
-            <p className="pm-sub pm-center">{t.prizes.sub}</p>
-            <div className="pm-prizes">
-              {t.prizes.items.map((p) => (
-                <div key={p.range} className="pm-prize">
-                  <span>{p.range}</span>
-                  <b>{p.value}</b>
-                </div>
-              ))}
-            </div>
-            <p className="pm-obs pm-center">{t.prizes.note}</p>
+        <Section containerClassName="flex flex-col items-center gap-3 text-center">
+          <Heading align="center" caps={false}>
+            {t.prizes.title}
+          </Heading>
+          <Text align="center" className="mb-4 max-w-[640px]">
+            {t.prizes.sub}
+          </Text>
+          <div className="grid w-full gap-3 md:grid-cols-3">
+            {t.prizes.items.map((p) => (
+              <Card key={p.range} className="text-center">
+                <span className="block font-light text-fg-muted">{p.range}</span>
+                <b className="mt-1 block text-2xl font-semibold text-gold-500">{p.value}</b>
+              </Card>
+            ))}
           </div>
-        </section>
+          <Text variant="small" align="center" className="mt-4">
+            {t.prizes.note}
+          </Text>
+        </Section>
       )}
 
       {/* ───── O que você tem na mentoria ───── */}
-      <section className="pm-sec pm-sec--dark pm-sec--features">
-        <div className="pm-w">
-          <h2 className="pm-h2 pm-center">{t.features.title}</h2>
-          <div className="pm-features">
-            {t.features.items.map((f) => (
-              <Reveal key={f.title} className="pm-feature">
-                <div className="pm-feature__icon">
-                  <FeatureIcon name={f.icon} />
-                </div>
-                <div>
-                  <b>{f.title}</b>
-                  <p>{f.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <p className="pm-obs pm-center">{t.features.note}</p>
-        </div>
-      </section>
-
-      {/* ───── Planos ───── */}
-      <section className="pm-sec pm-sec--navy" id="planos">
-        <div className="pm-w">
-          <h2 className="pm-h2 pm-center">{t.steps.title}</h2>
-          <div className={`pm-steps ${isCoupon ? '' : 'pm-steps--two'}`}>
-            {steps.map((step, i) => (
-              <div key={step} className="pm-step">
-                <i>{i + 1}</i>
-                <Rich html={step} vars={vars} />
+      <Section tone="deep" bordered containerClassName="flex flex-col gap-6">
+        <Heading align="center" caps={false}>
+          {t.features.title}
+        </Heading>
+        <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+          {t.features.items.map((f) => (
+            <Reveal key={f.title} as={Card} tone="subtle" className="flex gap-4">
+              <IconCircle>
+                <LineIcon name={f.icon} />
+              </IconCircle>
+              <div>
+                <b className="block text-xl font-semibold leading-tight">{f.title}</b>
+                <Text variant="small" className="mt-1.5">
+                  {f.text}
+                </Text>
               </div>
-            ))}
-          </div>
-          {isCoupon && <p className="pm-obs pm-center">{t.steps.couponNote}</p>}
-
-          <Plans />
+            </Reveal>
+          ))}
         </div>
-      </section>
+        <Text variant="small" align="center">
+          {t.features.note}
+        </Text>
+      </Section>
+
+      {/* ───── Passos + planos ───── */}
+      <Section tone="glow" bordered id="planos" className="scroll-mt-4">
+        <Heading align="center" caps={false}>
+          {t.steps.title}
+        </Heading>
+        <div className={`mt-6 grid gap-3 ${isCoupon ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+          {steps.map((step, i) => (
+            <Card
+              key={step}
+              tone="subtle"
+              className="flex items-start gap-3.5 text-[17px] font-light leading-[1.45] text-fg-muted [&_b]:font-semibold [&_b]:text-fg [&_code]:rounded-sm [&_code]:bg-gold-500/20 [&_code]:px-2 [&_code]:font-semibold [&_code]:text-gold-500"
+            >
+              <span className="grid size-[34px] shrink-0 place-items-center rounded-full bg-gradient-gold font-bold text-navy-900">
+                {i + 1}
+              </span>
+              <Rich html={step} vars={vars} />
+            </Card>
+          ))}
+        </div>
+        {isCoupon && (
+          <Text variant="small" align="center" className="mt-5">
+            {t.steps.couponNote}
+          </Text>
+        )}
+
+        <Plans />
+      </Section>
 
       {/* ───── Como funciona (vídeo) ───── */}
-      <section className="pm-sec pm-sec--light">
-        <div className="pm-w pm-w--narrow">
-          <h2 className="pm-h2 pm-center">{t.how.title}</h2>
-          <p className="pm-sub pm-center">{t.how.sub}</p>
-          <div className="pm-video">
-            <Img image={images.promoVideo} />
-            <PlayButton />
-          </div>
-        </div>
-      </section>
+      <Section tone="light" container="narrow" containerClassName="flex flex-col gap-3">
+        <Heading align="center" caps={false}>
+          {t.how.title}
+        </Heading>
+        <Text align="center" className="mx-auto mb-4 max-w-[640px]">
+          {t.how.sub}
+        </Text>
+        <VideoThumb image={images.promoVideo} light />
+      </Section>
 
       {/* ───── Depoimentos ───── */}
-      <section className="pm-sec pm-sec--dark">
-        <div className="pm-w">
-          <h2 className="pm-h2 pm-center">{t.proof.title}</h2>
-          <p className="pm-sub pm-center">{t.proof.sub}</p>
-
-          <div className="pm-vids">
-            {proofVideos.map((v) => (
-              <div key={v.name} className="pm-vid">
-                <Img image={v} />
-                <PlayButton />
-                <div className="pm-vid__cap">
+      <Section tone="deep" containerClassName="flex flex-col gap-3">
+        <Heading align="center" caps={false}>
+          {t.proof.title}
+        </Heading>
+        <Text align="center" className="mx-auto mb-4 max-w-[640px]">
+          {t.proof.sub}
+        </Text>
+        <div className="grid gap-4 md:grid-cols-3">
+          {proofVideos.map((v) => (
+            <VideoThumb
+              key={v.name}
+              image={v}
+              caption={
+                <>
                   <b>{v.name}</b>
                   {v.role}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="pm-prints">
-            {proofPrints.map((p, i) => (
-              <Img key={i} image={p} />
-            ))}
-          </div>
+                </>
+              }
+            />
+          ))}
         </div>
-      </section>
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+          {proofPrints.map((p, i) => (
+            <Img key={i} image={p} className="h-auto w-full rounded-md" />
+          ))}
+        </div>
+      </Section>
 
       {/* ───── Mentor ───── */}
-      <section className="pm-sec pm-sec--navy">
-        <div className="pm-w pm-mentor">
-          <Img image={images.mentor} className="pm-mentor__photo" />
-          <div>
-            <p className="pm-eyebrow">{t.mentor.eyebrow}</p>
-            <h2 className="pm-h2">{t.mentor.name}</h2>
-            {t.mentor.paragraphs.map((p) => (
-              <Rich key={p} as="p" className="pm-text" html={p} />
+      <Section tone="ground" bordered containerClassName="grid items-center gap-7 lg:grid-cols-[340px_1fr] lg:gap-14">
+        <Img image={images.mentor} className="mx-auto h-auto w-full max-w-[360px] rounded-md" />
+        <Stack>
+          <Eyebrow>{t.mentor.eyebrow}</Eyebrow>
+          <Heading caps={false}>{t.mentor.name}</Heading>
+          {t.mentor.paragraphs.map((p) => (
+            <Text key={p} html={p} emphasis="accent" />
+          ))}
+          <div className="mt-2 grid gap-2.5 md:grid-cols-3">
+            {t.mentor.stats.map((st) => (
+              <Card key={st.value} tone="subtle" padding="sm">
+                <Stat value={st.value} label={st.label} labelPosition="bottom" size="md" />
+              </Card>
             ))}
-            <div className="pm-stats">
-              {t.mentor.stats.map((st) => (
-                <div key={st.value}>
-                  <b>{st.value}</b>
-                  {st.label}
-                </div>
-              ))}
-            </div>
           </div>
-        </div>
-      </section>
+        </Stack>
+      </Section>
 
       {/* ───── Garantia ───── */}
-      <section className="pm-sec pm-sec--dark pm-guarantee">
-        <div className="pm-w pm-w--narrow">
-          <div className="pm-gbox">
-            <div className="pm-seal">
-              <b>{t.guarantee.seal}</b>
-              {t.guarantee.sealLabel}
-            </div>
-            <div>
-              <h3>{t.guarantee.title}</h3>
-              <p>{t.guarantee.text}</p>
-            </div>
+      <Section tone="deep" spacing="sm" container="narrow">
+        <Card tone="featured" className="flex items-center gap-6 max-sm:flex-col max-sm:text-center">
+          <div className="grid size-[92px] shrink-0 place-content-center rounded-full bg-gradient-gold text-center text-sm font-semibold uppercase leading-none text-navy-900">
+            <b className="block text-[40px] font-bold leading-none">{t.guarantee.seal}</b>
+            {t.guarantee.sealLabel}
           </div>
-        </div>
-      </section>
+          <div>
+            <Heading size={3} as="h3" caps={false} className="mb-1 text-2xl font-semibold">
+              {t.guarantee.title}
+            </Heading>
+            <Text>{t.guarantee.text}</Text>
+          </div>
+        </Card>
+      </Section>
 
       {/* ───── CTA final ───── */}
-      <section className="pm-final">
-        <div className="pm-w pm-w--narrow">
-          <h2 className="pm-h2 pm-center">{t.final.title}</h2>
-          <Rich as="p" className="pm-text pm-center" html={t.final[phase]} vars={vars} />
-          <a className="btn pm-final__cta" href="#planos">
-            {t.final.cta}
-          </a>
-        </div>
-      </section>
+      <Section tone="raised" bordered container="narrow" containerClassName="flex flex-col items-center gap-6 text-center">
+        <Heading align="center" caps={false}>
+          {t.final.title}
+        </Heading>
+        <Text align="center" emphasis="accent" className="max-w-[640px]" html={t.final[phase]} vars={vars} />
+        <Button href="#planos" size="lg" className="w-full max-w-[420px]">
+          {t.final.cta}
+        </Button>
+      </Section>
 
-      <div className="pm-tape" aria-hidden="true" />
+      <StripeTape />
 
-      <Footer />
+      <SiteFooter />
 
       {/* ───── Elementos flutuantes ───── */}
       {whatsappHref && (
-        <a className="pm-wpp" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4z"
-            />
-          </svg>
+        <a
+          className="fixed bottom-[84px] right-4 z-20 grid size-[54px] place-items-center rounded-full bg-whatsapp text-white shadow-lift"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar no WhatsApp"
+        >
+          <WhatsappIcon className="size-[30px]" />
         </a>
       )}
 
-      <div className={`pm-fixed ${showFixed ? 'is-on' : ''}`}>
-        <div>
-          <b>{isCoupon ? `CUPOM ${PROMO.coupon}` : 'LOTE ESPECIAL'}</b>
-          acaba em{' '}
-          <span>
-            {d}d {h}:{m}:{s}
-          </span>
-        </div>
-        <a href="#planos">Ver planos</a>
-      </div>
-    </div>
+      <FixedBar
+        visible={showFixed}
+        label={isCoupon ? `CUPOM ${PROMO.coupon}` : 'LOTE ESPECIAL'}
+        time={`${d}d ${h}:${m}:${s}`}
+      />
+    </main>
   )
 }

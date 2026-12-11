@@ -5,11 +5,12 @@
  * link de WhatsApp e checkout foram deixados como exemplo/zerados. Substitua pelos
  * valores reais da campanha antes de publicar.
  */
+import type { LeadFormText, LineIconName } from '../design-system'
 
 export type AgendaItem = string | { highlight: true; text: string }
 export type PromoPhase = 'cupom' | 'lote'
 export type PlanTab = 'sem' | 'com'
-export type FeatureIconName = 'diagnostic' | 'people' | 'chat' | 'shield' | 'chart' | 'screen'
+export type FeatureIconName = LineIconName
 
 export interface Plan {
   name: string
@@ -65,15 +66,17 @@ export const bf = {
       rest: ' Vai ser uma condição irrecusável.',
     },
     form: {
-      email: 'Seu melhor e-mail',
-      whatsapp: 'Seu WhatsApp com DDD',
+      fields: {
+        email: { label: 'E-mail', placeholder: 'Seu melhor e-mail' },
+        whatsapp: { label: 'WhatsApp', placeholder: 'Seu WhatsApp com DDD' },
+      },
       button: 'ENTRAR NO GRUPO DA BLACK FRIDAY',
       sending: 'ENVIANDO...',
       success: 'Pronto! Você está na lista. Avisaremos você no WhatsApp quando a Black Friday abrir.',
       errorEmail: 'Confira o seu e-mail.',
       errorWhatsapp: 'Confira o seu WhatsApp com DDD.',
       errorSend: 'Não foi possível enviar agora. Tente novamente em instantes.',
-    },
+    } satisfies LeadFormText,
   },
   agenda: {
     title: 'O que você vai ver no dia',
@@ -251,11 +254,5 @@ export const promoText = {
     tag: { cupom: 'Só hoje', lote: 'Lote especial' },
     cupom: '<b>Só hoje, {couponEnds}: cupom {coupon}</b> com mais 10% sobre o preço da Black. O lote especial segue até {lotEnds}.',
     lote: '<b>O lote especial vale até {lotEnds}.</b> Depois disso, a condição muda.',
-  },
-  footer: {
-    brand: 'Wyllo Marques',
-    line1: 'Auditor Fiscal da Receita Federal.',
-    line2: 'Mentoria Elite Fiscal. Dúvidas: ',
-    link: 'fale com o time comercial',
   },
 }

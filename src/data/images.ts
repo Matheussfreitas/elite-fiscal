@@ -8,17 +8,13 @@
  *   1. Coloque o arquivo em  /public/images/  (ex.: public/images/mentor.webp)
  *   2. Informe o caminho aqui:  src: '/images/mentor.webp'
  */
-export interface ImageAsset {
-  src: string | null
-  alt?: string
-  width: number
-  height: number
-  label: string
-}
+import type { ImageAsset } from '../design-system'
+
+export type { ImageAsset }
 
 export const images = {
-  // Logo branca no topo da página
-  logo: { src: '/images/logo.png', alt: 'Elite Fiscal', width: 263, height: 127, label: 'LOGO' },
+  // Logo Elite Fiscal (símbolo dourado + texto branco). Usado no topo das páginas e no rodapé.
+  logo: { src: '/images/elite-fiscal.png', alt: 'Elite Fiscal', width: 1024, height: 438, label: 'LOGO' },
 
   // Fundo do primeiro bloco (desktop e mobile/tablet)
   heroBgDesktop: { src: '/images/hero-bg.webp', width: 1536, height: 2688, label: 'FUNDO HERO (DESKTOP)' },
@@ -31,6 +27,9 @@ export const images = {
   testimonial1: { src: null, alt: 'Camilla Pascally', width: 190, height: 190, label: 'FOTO' },
   testimonial2: { src: null, alt: 'Nayara Meneses', width: 190, height: 190, label: 'FOTO' },
   testimonial3: { src: null, alt: 'Carlos Augusto', width: 190, height: 190, label: 'FOTO' },
+
+  // Foto redonda do mentor (com aro dourado) — /lancamento
+  mentorRound: { src: '/images/lancamento/wyllo-marques.jpg', alt: 'Wyllo Marques', width: 640, height: 640, label: 'FOTO DO MENTOR' },
 
   /* ───── Páginas de Black Friday ───── */
 
