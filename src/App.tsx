@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import BlackFriday from './pages/BlackFriday'
 import BlackFridayPromo from './pages/BlackFridayPromo'
 import Home from './pages/Home'
+import Lancamento from './pages/Lancamento'
 
 export default function App() {
   return (
@@ -11,6 +12,8 @@ export default function App() {
       <Route path="/black-friday" element={<BlackFriday />} />
       {/* Página 2: oferta / planos da Black Friday */}
       <Route path="/black-friday/promo" element={<BlackFridayPromo />} />
+      {/* Receita de Elite!: inscrição na live de lançamento */}
+      <Route path="/lancamento" element={<Lancamento />} />
       <Route path="*" element={<Home />} />
     </Routes>
   )
