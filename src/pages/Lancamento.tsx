@@ -54,7 +54,7 @@ export default function Lancamento() {
         <header className="relative mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-gutter pt-7">
           <BrandMark className="text-[26px]" />
           <span className="flex items-center gap-2.5 text-note tracking-[0.04em] text-fg-muted">
-            uma mentoria <Logo className="h-[26px]" />
+            Uma Mentoria <Logo className="h-[26px]" />
           </span>
         </header>
 

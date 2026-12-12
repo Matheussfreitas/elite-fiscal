@@ -19,7 +19,7 @@ export const LIVE: {
   day: '16',
   month: 'DEZ',
   weekdayTime: 'Quarta · 19h',
-  platform: '[PLATAFORMA DA LIVE]',
+  platform: 'Google Meet',
   leadEndpoint: null,
   thanksUrl: null,
 }

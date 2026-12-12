@@ -56,8 +56,8 @@ export const benefits = {
     'Envolvimento das pessoas próximas do mentorado no processo de aprovação (pais, companheiros etc…)**',
   ],
   footnotes: [
-    '* primeiros 3 encontros individuais',
-    '** possibilidade de participação na chamada de vídeo de pessoa convidada pelo mentorado',
+    '* Primeiros 3 encontros individuais',
+    '** Possibilidade de participação na chamada de vídeo de pessoa convidada pelo mentorado',
   ],
 }
 
@@ -66,10 +66,10 @@ export const mentor = {
   name: 'Wyllo Marques',
   // Cada item é um parágrafo.
   bio: [
-    'Auditor Fiscal da Receita Federal Ex-Auditor Fiscal do Trabalho Ex-Analista do Tribunal Regional do Trabalho — 1º lugar no RN Formado em Engenharia Elétrica na UFRN, exerceu atribuições de Delegado da RFB por 13 anos.',
+    'Auditor Fiscal da Receita Federal Ex-Auditor Fiscal do Trabalho Ex-Analista do Tribunal Regional do Trabalho - 1º lugar no RN Formado em Engenharia Elétrica na UFRN, exerceu atribuições de Delegado da RFB por 13 anos.',
     'Atuou por mais de 12 anos como professor em cursos preparatórios para concursos, conhecendo de perto tanto histórias de sucesso quanto, principalmente, os erros que levam à reprovação.',
     'Além da carreira pública, é atleta de triathlon, com 7 pódios em provas Ironman e 70.3 e 2 classificações para o Mundial de Ironman em Kona, experiência que moldou sua visão sobre preparação de longo prazo, disciplina e execução consistente.',
-    'A Elite Fiscal nasce da união entre método, estratégia e alta performance real — acadêmica e esportiva.',
+    'A Elite Fiscal nasce da união entre método, estratégia e alta performance real - acadêmica e esportiva.',
   ],
 }
 
