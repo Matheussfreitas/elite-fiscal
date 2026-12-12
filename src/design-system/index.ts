@@ -32,6 +32,7 @@ export {
   type LeadField,
   type LeadFormText,
   type LeadFormProps,
+  type Lead,
 } from './components/Form'
 export { Img, type ImageAsset } from './components/Img'
 export { Reveal } from './components/Reveal'

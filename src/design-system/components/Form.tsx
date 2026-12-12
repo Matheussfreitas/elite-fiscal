@@ -72,7 +72,20 @@ export interface LeadFormProps {
   icon?: ReactNode
   /** Ref do primeiro campo (para focar a partir de um CTA). */
   firstFieldRef?: Ref<HTMLInputElement>
+  /** Envio customizado; quando presente substitui o POST JSON do `endpoint`. */
+  send?: (lead: Lead) => Promise<void>
+  /** Rastreamento customizado do sucesso; padrão: `dataLayer.push({ event: 'lead_ok' })`. */
+  onLead?: () => void
+  /** Atraso (ms) antes de redirecionar para `thanksUrl`, para os eventos de rastreamento saírem. */
+  redirectDelay?: number
   className?: string
+}
+
+/** Dados validados enviados pelo `LeadForm` (`name` vazio quando o campo não é exibido). */
+export interface Lead {
+  name: string
+  email: string
+  whatsapp: string
 }
 
 /** Máscara (DD) 99999-9999 */
@@ -100,6 +113,9 @@ export function LeadForm({
   hideLabels = false,
   icon,
   firstFieldRef,
+  send,
+  onLead,
+  redirectDelay = 0,
   className,
 }: LeadFormProps) {
   const uid = useId()
@@ -128,7 +144,9 @@ export function LeadForm({
     setStatus('sending')
 
     try {
-      if (endpoint) {
+      if (send) {
+        await send({ name, email, whatsapp })
+      } else if (endpoint) {
         const payload = { ...(fields.includes('name') ? { name } : {}), email, whatsapp, page: window.location.pathname }
         const res = await fetch(endpoint, {
           method: 'POST',
@@ -137,10 +155,16 @@ export function LeadForm({
         })
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
       }
-      window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: 'lead_ok' })
+      if (onLead) {
+        onLead()
+      } else {
+        window.dataLayer = window.dataLayer || []
+        window.dataLayer.push({ event: 'lead_ok' })
+      }
       if (thanksUrl) {
-        window.location.href = thanksUrl
+        setTimeout(() => {
+          window.location.href = thanksUrl
+        }, redirectDelay)
         return
       }
       setStatus('done')

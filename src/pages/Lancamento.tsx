@@ -19,6 +19,7 @@ import {
   Stat,
   Text,
 } from '../design-system'
+import { sendLeadToSheet, trackLead } from '../lib/leads'
 import { LIVE, lancamento as c } from '../data/lancamento'
 import { images } from '../data/images'
 
@@ -86,8 +87,11 @@ export default function Lancamento() {
             <LeadForm
               fields={['name', 'email', 'whatsapp']}
               text={form}
-              endpoint={LIVE.leadEndpoint}
+              endpoint={null}
+              send={(lead) => sendLeadToSheet(LIVE.sheetUrl, lead)}
+              onLead={() => trackLead('lead_lancamento')}
               thanksUrl={LIVE.thanksUrl}
+              redirectDelay={400}
               firstFieldRef={nameRef}
             />
           </Card>

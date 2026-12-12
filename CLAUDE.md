@@ -24,7 +24,8 @@ src/
   components/           # seções específicas de página, por pasta (home/, black-friday/, promo/) + SiteFooter
   pages/                # uma página por rota (Home, BlackFriday, BlackFridayPromo, Lancamento)
   data/                 # TODO texto/config: content.ts, blackFriday.ts, lancamento.ts, site.ts, images.ts
-  hooks/                # hooks de app (useCountdown)
+  hooks/                # hooks de app (useCountdown, useMetaPageView)
+  lib/                  # utilitários de app (leads.ts: planilha + eventos de Lead)
 public/images/          # imagens servidas (/images/...), por pasta: brand/, home/, lancamento/…
 public/favicon.*        # favicons (ficam na raiz de public/)
 ```
@@ -56,7 +57,7 @@ public/favicon.*        # favicons (ficam na raiz de public/)
 
 ## Antes de publicar
 
-Placeholders conhecidos: `[PLATAFORMA DA LIVE]` (lancamento.ts); preços/datas/cupom da Black Friday (blackFriday.ts); `leadEndpoint: null` = formulário não envia nada.
+Placeholders conhecidos: `[PLATAFORMA DA LIVE]` (lancamento.ts); preços/datas/cupom da Black Friday (blackFriday.ts); `thanksUrl: null` (lancamento.ts) = link do grupo de WhatsApp ainda não definido; `leadEndpoint: null` (blackFriday.ts) = formulário não envia nada.
 
 ## Commits
 

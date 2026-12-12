@@ -11,16 +11,16 @@ export const LIVE: {
   month: string
   weekdayTime: string
   platform: string
-  /** POST JSON { name, email, whatsapp, page }. `null` só mostra a mensagem de sucesso. */
-  leadEndpoint: string | null
-  /** Redireciona após o cadastro (ex.: página de obrigado / grupo de WhatsApp). */
+  /** Google Apps Script da planilha de leads (POST form-urlencoded: nome, email, whatsapp + UTMs). */
+  sheetUrl: string
+  /** Link do grupo de WhatsApp. Preenchido: redireciona 400 ms após o Lead; `null`: mostra a mensagem de sucesso. */
   thanksUrl: string | null
 } = {
   day: '16',
   month: 'DEZ',
   weekdayTime: 'Quarta · 19h',
   platform: 'Google Meet',
-  leadEndpoint: null,
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbzk4QpPklZPkEVh7qOkQdcF_Hb68HrOGvCrlXSaCBYitr3nD9dY5zGytJA3ctasBeKZ/exec',
   thanksUrl: null,
 }
 
