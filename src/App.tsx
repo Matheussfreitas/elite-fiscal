@@ -1,10 +1,13 @@
 import { Route, Routes } from 'react-router-dom'
+import { useMetaPageView } from './hooks/useMetaPageView'
 import BlackFriday from './pages/BlackFriday'
 import BlackFridayPromo from './pages/BlackFridayPromo'
 import Home from './pages/Home'
 import Lancamento from './pages/Lancamento'
 
 export default function App() {
+  useMetaPageView()
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
