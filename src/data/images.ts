@@ -17,9 +17,10 @@ export const images = {
   // Logo Elite Fiscal (símbolo dourado + texto branco). Usado no topo das páginas e no rodapé.
   logo: { src: '/images/brand/elite-fiscal.png', alt: 'Elite Fiscal', width: 1024, height: 438, label: 'LOGO' },
 
-  // Fundo do primeiro bloco (desktop e mobile/tablet)
-  heroBgDesktop: { src: '/images/hero-bg.webp', width: 1536, height: 2688, label: 'FUNDO HERO (DESKTOP)' },
-  heroBgMobile: { src: '/images/hero-bg.webp', width: 1536, height: 2688, label: 'FUNDO HERO (MOBILE)' },
+  // Foto do mentor recortada (PNG/WebP com transparência), sobre o fundo de escritório
+  heroBgDesktop: { src: '/images/home/hero-person.webp', width: 1536, height: 2688, label: 'FOTO HERO (DESKTOP)' },
+  heroBgMobile: { src: '/images/home/hero-person.webp', width: 1536, height: 2688, label: 'FOTO HERO (MOBILE)' },
+  heroOffice: { src: '/images/home/hero-office-bg.webp', width: 1672, height: 941, label: 'FUNDO ESCRITÓRIO HERO' },
 
   // Foto do mentor (seção "Conheça seu mentor"; paisagem, recortada em 4:5 no layout)
   mentor: { src: '/images/home/mentor-triathlon.webp', alt: 'Wyllo Marques correndo em prova de triathlon', width: 1800, height: 1200, label: 'FOTO DO MENTOR' },

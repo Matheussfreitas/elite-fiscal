@@ -5,25 +5,26 @@ import { images } from '../../data/images'
 import CtaButton from './CtaButton'
 
 export default function Hero() {
-  const { heroBgDesktop, heroBgMobile } = images
+  const { heroBgDesktop, heroBgMobile, heroOffice } = images
   const style = {
     '--hero-d': heroBgDesktop.src ? `url("${heroBgDesktop.src}")` : 'none',
     '--hero-m': heroBgMobile.src ? `url("${heroBgMobile.src}")` : 'none',
+    '--hero-office': heroOffice.src ? `url("${heroOffice.src}")` : 'none',
   } as CSSProperties
 
   return (
     <section
       style={style}
       className={[
-        'tone-dark relative flex flex-col items-center justify-center bg-black bg-no-repeat',
-        'bg-(image:--hero-m) bg-position-[center_-38vw] bg-size-[100%_auto] px-gutter pb-12 pt-[68vw]',
-        'lg:min-h-[900px] lg:bg-(image:--hero-d) lg:bg-position-[right_bottom] xl:bg-position-[80%_bottom] lg:bg-size-[auto_100%] lg:py-[90px]',
+        'tone-dark relative flex flex-col items-center justify-center bg-navy-900 bg-no-repeat',
+        'bg-[image:var(--hero-m),var(--hero-office)] bg-position-[center_-38vw,right_top] bg-size-[100%_auto,auto_120vw] px-gutter pb-12 pt-[68vw]',
+        'lg:min-h-[900px] lg:bg-[image:var(--hero-d),var(--hero-office)] lg:bg-position-[right_bottom,left_center] xl:bg-position-[80%_bottom,right_center] lg:bg-size-[auto_100%,cover] lg:py-[90px]',
       ].join(' ')}
     >
-      {/* Mobile: escurece a foto atrás do texto, que sobe por cima do peito */}
+      {/* Camadas: foto recortada (topo) + escritório (fundo). Mobile: escurece atrás do texto, que sobe por cima do peito */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-[32vw] bg-linear-to-b from-transparent via-black/85 via-40% to-black lg:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-[32vw] bg-linear-to-b from-transparent via-navy-900/85 via-40% to-navy-900 lg:hidden"
       />
       <div className="relative flex w-full max-w-page flex-col items-center gap-4 text-center lg:items-start lg:gap-5 lg:text-left lg:max-xl:pr-[42%]">
         <Logo className="h-[70px] lg:h-[104px]" />
