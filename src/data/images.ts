@@ -20,13 +20,13 @@ export const images = {
   heroBgDesktop: { src: '/images/hero-bg.webp', width: 1536, height: 2688, label: 'FUNDO HERO (DESKTOP)' },
   heroBgMobile: { src: '/images/hero-bg.webp', width: 1536, height: 2688, label: 'FUNDO HERO (MOBILE)' },
 
-  // Foto do mentor
-  mentor: { src: '/images/hero-bg.webp', alt: 'Wyllo Marques', width: 800, height: 1000, label: 'FOTO DO MENTOR' },
+  // Foto do mentor (seção "Conheça seu mentor"; paisagem, recortada em 4:5 no layout)
+  mentor: { src: '/images/mentor-triathlon.webp', alt: 'Wyllo Marques correndo em prova de triathlon', width: 1800, height: 1200, label: 'FOTO DO MENTOR' },
 
   // Fotos dos depoimentos (quadradas, exibidas em círculo)
-  testimonial1: { src: null, alt: 'Camilla Pascally', width: 190, height: 190, label: 'FOTO' },
-  testimonial2: { src: null, alt: 'Nayara Meneses', width: 190, height: 190, label: 'FOTO' },
-  testimonial3: { src: null, alt: 'Carlos Augusto', width: 190, height: 190, label: 'FOTO' },
+  testimonial1: { src: '/images/aprovados/camilla.webp', alt: 'Camilla Pascally', width: 400, height: 400, label: 'FOTO' },
+  testimonial2: { src: '/images/aprovados/nayara.webp', alt: 'Nayara Meneses', width: 400, height: 400, label: 'FOTO' },
+  testimonial3: { src: '/images/aprovados/carlos.webp', alt: 'Carlos Augusto', width: 400, height: 400, label: 'FOTO' },
 
   // Foto redonda do mentor (com aro dourado) — /lancamento
   mentorRound: { src: '/images/lancamento/wyllo-marques.jpg', alt: 'Wyllo Marques', width: 640, height: 640, label: 'FOTO DO MENTOR' },

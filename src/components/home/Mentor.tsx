@@ -23,7 +23,7 @@ export default function Mentor() {
 
         <Img
           image={images.mentor}
-          className="mx-auto aspect-[4/5] h-auto w-full max-w-[30rem] rounded-md object-cover object-[50%_90%]"
+          className="mx-auto aspect-[4/5] h-auto w-full max-w-[30rem] rounded-md object-cover object-[42%_50%]"
         />
       </Card>
     </Section>
