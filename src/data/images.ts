@@ -5,8 +5,9 @@
  *
  * Enquanto o valor for `null`, o site mostra um placeholder com as dimensões
  * recomendadas. Para substituir:
- *   1. Coloque o arquivo em  /public/images/  (ex.: public/images/mentor.webp)
- *   2. Informe o caminho aqui:  src: '/images/mentor.webp'
+ *   1. Coloque o arquivo (de preferência .webp) na pasta da página em /public/images/
+ *      (brand/ = marca, home/, lancamento/, black-friday/...). Ex.: public/images/black-friday/foto.webp
+ *   2. Informe o caminho aqui:  src: '/images/black-friday/foto.webp'
  */
 import type { ImageAsset } from '../design-system'
 
@@ -14,19 +15,19 @@ export type { ImageAsset }
 
 export const images = {
   // Logo Elite Fiscal (símbolo dourado + texto branco). Usado no topo das páginas e no rodapé.
-  logo: { src: '/images/elite-fiscal.png', alt: 'Elite Fiscal', width: 1024, height: 438, label: 'LOGO' },
+  logo: { src: '/images/brand/elite-fiscal.png', alt: 'Elite Fiscal', width: 1024, height: 438, label: 'LOGO' },
 
   // Fundo do primeiro bloco (desktop e mobile/tablet)
   heroBgDesktop: { src: '/images/hero-bg.webp', width: 1536, height: 2688, label: 'FUNDO HERO (DESKTOP)' },
   heroBgMobile: { src: '/images/hero-bg.webp', width: 1536, height: 2688, label: 'FUNDO HERO (MOBILE)' },
 
   // Foto do mentor (seção "Conheça seu mentor"; paisagem, recortada em 4:5 no layout)
-  mentor: { src: '/images/mentor-triathlon.webp', alt: 'Wyllo Marques correndo em prova de triathlon', width: 1800, height: 1200, label: 'FOTO DO MENTOR' },
+  mentor: { src: '/images/home/mentor-triathlon.webp', alt: 'Wyllo Marques correndo em prova de triathlon', width: 1800, height: 1200, label: 'FOTO DO MENTOR' },
 
   // Fotos dos depoimentos (quadradas, exibidas em círculo)
-  testimonial1: { src: '/images/aprovados/camilla.webp', alt: 'Camilla Pascally', width: 400, height: 400, label: 'FOTO' },
-  testimonial2: { src: '/images/aprovados/nayara.webp', alt: 'Nayara Meneses', width: 400, height: 400, label: 'FOTO' },
-  testimonial3: { src: '/images/aprovados/carlos.webp', alt: 'Carlos Augusto', width: 400, height: 400, label: 'FOTO' },
+  testimonial1: { src: '/images/home/aprovados/camilla.webp', alt: 'Camilla Pascally', width: 400, height: 400, label: 'FOTO' },
+  testimonial2: { src: '/images/home/aprovados/nayara.webp', alt: 'Nayara Meneses', width: 400, height: 400, label: 'FOTO' },
+  testimonial3: { src: '/images/home/aprovados/carlos.webp', alt: 'Carlos Augusto', width: 400, height: 400, label: 'FOTO' },
 
   // Foto redonda do mentor (com aro dourado) — /lancamento
   mentorRound: { src: '/images/lancamento/wyllo-marques.jpg', alt: 'Wyllo Marques', width: 640, height: 640, label: 'FOTO DO MENTOR' },

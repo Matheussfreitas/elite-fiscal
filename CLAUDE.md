@@ -25,7 +25,8 @@ src/
   pages/                # uma página por rota (Home, BlackFriday, BlackFridayPromo, Lancamento)
   data/                 # TODO texto/config: content.ts, blackFriday.ts, lancamento.ts, site.ts, images.ts
   hooks/                # hooks de app (useCountdown)
-public/images/          # imagens servidas (/images/...)
+public/images/          # imagens servidas (/images/...), por pasta: brand/, home/, lancamento/…
+public/favicon.*        # favicons (ficam na raiz de public/)
 ```
 
 ## Regras do design system
@@ -48,7 +49,7 @@ public/images/          # imagens servidas (/images/...)
 
 - Textos, links, datas e preços ficam em `src/data/*.ts`, nunca fixos nos componentes. Copy em pt-BR com acentuação correta.
 - HTML simples em dados (`<strong>`, `<b>`, `<code>`, `{var}`) é renderizado com `Text html=` / `Rich`; só para conteúdo nosso, nunca input de usuário.
-- Imagens: arquivo em `public/images/`, registro em `src/data/images.ts` (`src: null` mostra placeholder com as dimensões).
+- Imagens: arquivo `.webp` em `public/images/<pagina>/` (marca em `brand/`), registro em `src/data/images.ts` (`src: null` mostra placeholder com as dimensões).
 - Nova página: dados em `src/data/<pagina>.ts` → página em `src/pages/` usando o DS → rota em `src/App.tsx` → `<SiteFooter />` no fim → linha na tabela do README.
 - Rodapé é único (`SiteFooter`, dados em `src/data/site.ts`); não crie rodapés por página.
 - CTAs que voltam ao formulário: `window.scrollTo({ top: 0, behavior: 'smooth' })` e foco com `preventScroll`. Não use `scrollIntoView` (rola containers com overflow e quebra o header) e prefira `overflow-clip` a `overflow-hidden` em wrappers.

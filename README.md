@@ -44,8 +44,8 @@ Tudo que é visual vem de `src/design-system/` (tokens em `theme.css`, component
 
 ## Trocar um placeholder por foto
 
-1. Coloque o arquivo em `public/images/` (ex.: `public/images/mentor.webp`).
-2. Em `src/data/images.ts`, troque `src: null` por `src: '/images/mentor.webp'`.
+1. Coloque o arquivo (de preferência `.webp`) na pasta da página em `public/images/`: `brand/` (marca), `home/`, `lancamento/`, `black-friday/`… (ex.: `public/images/black-friday/foto.webp`).
+2. Em `src/data/images.ts`, troque `src: null` por `src: '/images/black-friday/foto.webp'`.
 
 ## Fonte
 

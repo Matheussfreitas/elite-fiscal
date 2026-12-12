@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
 import { Container } from './Layout'
 
-const LOGO = { src: '/images/elite-fiscal.png', width: 1024, height: 438 }
+const LOGO = { src: '/images/brand/elite-fiscal.png', width: 1024, height: 438 }
 
 /** Logo Elite Fiscal (símbolo dourado + texto branco). Controle o tamanho pela altura (`h-*`). */
 export function Logo({ className, alt = 'Elite Fiscal' }: { className?: string; alt?: string }) {
