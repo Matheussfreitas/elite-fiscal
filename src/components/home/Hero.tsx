@@ -16,19 +16,24 @@ export default function Hero() {
       style={style}
       className={[
         'tone-dark relative flex flex-col items-center justify-center bg-black bg-no-repeat',
-        'bg-(image:--hero-m) bg-top bg-size-[100%_auto] px-gutter pb-[10%] pt-[110vw]',
-        'lg:min-h-[900px] lg:bg-(image:--hero-d) lg:bg-position-[80%_bottom] lg:bg-size-[auto_100%] lg:py-[90px]',
+        'bg-(image:--hero-m) bg-position-[center_-38vw] bg-size-[100%_auto] px-gutter pb-12 pt-[68vw]',
+        'lg:min-h-[900px] lg:bg-(image:--hero-d) lg:bg-position-[right_bottom] xl:bg-position-[80%_bottom] lg:bg-size-[auto_100%] lg:py-[90px]',
       ].join(' ')}
     >
-      <div className="flex w-full max-w-page flex-col items-center gap-5 text-center lg:items-start lg:text-left">
+      {/* Mobile: escurece a foto atrás do texto, que sobe por cima do peito */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-[32vw] bg-linear-to-b from-transparent via-black/85 via-40% to-black lg:hidden"
+      />
+      <div className="relative flex w-full max-w-page flex-col items-center gap-4 text-center lg:items-start lg:gap-5 lg:text-left lg:max-xl:pr-[42%]">
         <Logo className="h-[70px] lg:h-[104px]" />
-        <Heading size={1} as="h1" caps={false} className="max-w-[48rem] text-[22px] leading-[1.2] lg:text-[54px] lg:leading-[1.15]">
+        <Heading size={1} as="h1" caps={false} className="max-w-[48rem] text-[22px] leading-[1.2] lg:text-[40px] xl:text-[54px] lg:leading-[1.15]">
           {hero.title}
         </Heading>
-        <Text variant="lead" className="max-w-[43rem] font-extralight text-white/90 max-lg:text-base lg:text-2xl">
+        <Text variant="lead" className="max-w-[43rem] font-medium text-white/90 max-lg:text-base lg:text-xl xl:text-2xl">
           {hero.subtitle}
         </Text>
-        <Text variant="small" className="pt-2 font-extralight text-white/75 max-lg:text-sm">
+        <Text variant="small" className="pt-2 font-medium text-white/75 max-lg:text-sm">
           {hero.hint}
         </Text>
         <CtaButton />
