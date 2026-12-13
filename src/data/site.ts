@@ -9,5 +9,6 @@ export const siteFooter: FooterContent = {
     label: 'Desenvolvido por',
     name: 'Matheus Freitas',
     url: 'https://matheusfreitas.dev.br/',
+    logo: '/images/brand/matheus-freitas.svg',
   },
 }
