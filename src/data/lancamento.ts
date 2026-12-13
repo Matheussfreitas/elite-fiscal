@@ -21,7 +21,7 @@ export const LIVE: {
   weekdayTime: 'Quarta · 19h',
   platform: 'Google Meet',
   sheetUrl: 'https://script.google.com/macros/s/AKfycbzk4QpPklZPkEVh7qOkQdcF_Hb68HrOGvCrlXSaCBYitr3nD9dY5zGytJA3ctasBeKZ/exec',
-  thanksUrl: null,
+  thanksUrl: 'https://chat.whatsapp.com/LQ1aHxulIKaFUn7bO6NwJW',
 }
 
 export const lancamento = {

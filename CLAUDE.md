@@ -57,7 +57,7 @@ public/favicon.*        # favicons (ficam na raiz de public/)
 
 ## Antes de publicar
 
-Placeholders conhecidos: `[PLATAFORMA DA LIVE]` (lancamento.ts); preços/datas/cupom da Black Friday (blackFriday.ts); `thanksUrl: null` (lancamento.ts) = link do grupo de WhatsApp ainda não definido; `leadEndpoint: null` (blackFriday.ts) = formulário não envia nada.
+Placeholders conhecidos: `[PLATAFORMA DA LIVE]` (lancamento.ts); preços/datas/cupom da Black Friday (blackFriday.ts); `leadEndpoint: null` (blackFriday.ts) = formulário não envia nada.
 
 ## Commits
 
