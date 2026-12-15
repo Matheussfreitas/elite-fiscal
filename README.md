@@ -20,6 +20,7 @@ yarn preview    # serve o /dist
 | `/black-friday` | Captação de leads para a abertura da Black Friday | `src/data/blackFriday.ts` (`EVENT`, `bf`) |
 | `/black-friday/promo` | Oferta, cupom e planos | `src/data/blackFriday.ts` (`PROMO`, `promoText`) |
 | `/lancamento` | Receita de Elite! — inscrição na live de lançamento | `src/data/lancamento.ts` (`LIVE`, `lancamento`) |
+| `/ebook` | Download direto do e-book e redirect para a home | `src/data/ebook.ts` (`EBOOK`), PDF em `public/downloads/` |
 
 As rotas são tratadas no navegador (react-router). O `vercel.json` devolve `index.html` em qualquer rota (SPA fallback).
 
